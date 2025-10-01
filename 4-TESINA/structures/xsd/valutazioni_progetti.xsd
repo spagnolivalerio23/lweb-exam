@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+	<xsd:element name="valutazioni">
+		<xsd:complexType>
+			<xsd:sequence minOccurs="0" maxOccurs="1">
+				<xsd:element ref="valutazione_progetto" minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+			<xsd:attribute name="ultimo_id" type="xsd:integer" />
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="valutazione_progetto">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="testo"  minOccurs="1" maxOccurs="1" />
+			</xsd:sequence>
+			<xsd:attribute name="id" type="xsd:positiveInteger" />
+			<xsd:attribute name="id_progetto" type="xsd:positiveInteger" />
+			<xsd:attribute name="value" type="valutazioneType" />
+			<xsd:attribute name="id_votante" type="xsd:positiveInteger" />
+			<xsd:attribute name="data_ora" type="xsd:string" />
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:simpleType name="valutazioneType">
+		<xsd:restriction base="xsd:positiveInteger">
+			<xsd:minInclusive value="1" />
+			<xsd:maxInclusive value="5" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:element name="testo" type="xsd:string" />
+
+</xsd:schema>

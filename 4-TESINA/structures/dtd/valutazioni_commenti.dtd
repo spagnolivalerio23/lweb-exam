@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT valutazioni_commenti (valutazione_commento*)>
+<!ATTLIST valutazioni_commenti ultimo_id CDATA #REQUIRED>
+
+<!ELEMENT valutazione_commento (utilita*, livello_di_accordo*)>
+<!ATTLIST valutazione_commento
+          id CDATA #REQUIRED
+          id_votante CDATA #REQUIRED
+          id_commento CDATA #REQUIRED
+          data_ora CDATA #REQUIRED>
+
+<!ELEMENT utilita (#PCDATA)>
+<!ELEMENT livello_di_accordo (#PCDATA)>

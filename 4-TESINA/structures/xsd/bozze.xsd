@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <xsd:element name="bozze">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element ref="bozza" minOccurs="0" maxOccurs="unbounded" />
+            </xsd:sequence>
+			<xsd:attribute name="ultimo_id" type="xsd:integer" />
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:element name="bozza">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="categorie" minOccurs="0" maxOccurs="1" />
+				<xsd:element ref="categoriaProposta" minOccurs="0" maxOccurs="1" />
+				<xsd:element ref="descrizione" minOccurs="0" maxOccurs="1" />
+				<xsd:element ref="tutorial_bozza" minOccurs="0" maxOccurs="1" />
+			</xsd:sequence>
+			<xsd:attribute name="titolo" type="xsd:string" />
+			<xsd:attribute name="id" type="xsd:positiveInteger" />
+			<xsd:attribute name="id_creator" type="xsd:positiveInteger" />
+			<xsd:attribute name="tempo_medio" type="xsd:positiveInteger" />
+			<xsd:attribute name="nome_file_img" type="xsd:string" />
+			<xsd:attribute name="data_pubblicazione" type="xsd:string" />
+			<xsd:attribute name="difficolta" type="tipoDifficolta" />
+			<xsd:attribute name="clearance" type="tipoClearance" />
+			<xsd:attribute name="sospeso" type="xsd:boolean" default="false"/>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:simpleType name="tipoClearance">
+		<xsd:restriction base="xsd:positiveInteger">
+			<xsd:minInclusive value="1" />
+			<xsd:maxInclusive value="5" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+	<xsd:element name="categorie">
+		<xsd:complexType>
+			<xsd:sequence minOccurs="0" maxOccurs="1">
+				<xsd:element ref="categoria" minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="categoria">
+		<xsd:complexType>
+			<xsd:attribute name="id_categoria" type="xsd:ID" />
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="categoriaProposta" type="xsd:string" />
+
+	<xsd:element name="reports_progetti">
+		<xsd:complexType>
+			<xsd:sequence minOccurs="0" maxOccurs="1">
+				<xsd:element ref="report_progetto" minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="report_progetto">
+		<xsd:complexType>
+			<xsd:attribute name="id_report" type="xsd:positiveInteger"/>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="tutorial_bozza">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="step" minOccurs="0" maxOccurs="unbounded" />
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="step">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element ref="descrizione" minOccurs="1" maxOccurs="1" />
+			</xsd:sequence>
+			<xsd:attribute name="titolo_step" type="xsd:string" />
+			<xsd:attribute name="nome_file_img" type="xsd:string"/>
+			<xsd:attribute name="num_step" type="xsd:positiveInteger"/>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:element name="descrizione" type="xsd:string" />
+
+	<xsd:simpleType name="tipoDifficolta">
+		<xsd:restriction base="xsd:string">
+			<xsd:enumeration value="facile" />
+			<xsd:enumeration value="medio" />
+			<xsd:enumeration value="difficile" />
+		</xsd:restriction>
+	</xsd:simpleType>
+
+</xsd:schema>

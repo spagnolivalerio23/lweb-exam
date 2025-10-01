@@ -1,0 +1,12 @@
+.blur{
+    filter: blur(1.5px);
+}
+
+.p-20{
+    padding: 20px
+}
+
+.align-c{
+    text-align: center;
+}
+
